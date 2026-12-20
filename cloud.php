@@ -4,6 +4,23 @@ function hostedDb(): PDO
 {
     static $connection;
     if ($connection) return $connection;
+    // Railway encrypts traffic inside a project with WireGuard. Never use this
+    // connection path for an external or public database endpoint.
+    if (getenv('RAILWAY_PROJECT_ID') && getenv('MYSQLHOST')) {
+        $host = getenv('MYSQLHOST');
+        $database = getenv('MYSQLDATABASE');
+        if (!preg_match('/^[a-z0-9-]+\.railway\.internal$/D', $host)
+            || !preg_match('/^[a-zA-Z0-9_-]+$/D', $database)) {
+            throw new RuntimeException('Expected a Railway private MySQL endpoint');
+        }
+        $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
+            $host, (int)(getenv('MYSQLPORT') ?: 3306), $database);
+        return $connection = new PDO($dsn, getenv('MYSQLUSER'), getenv('MYSQLPASSWORD'), [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_EMULATE_PREPARES => false,
+            PDO::ATTR_TIMEOUT => 8,
+        ]);
+    }
     $config = json_decode(getenv('FITTRACK_MYSQL') ?: '{}', true, 16, JSON_THROW_ON_ERROR);
     if (empty($config['host'])) throw new RuntimeException('Missing database configuration');
     $ca = $config['ca'] ?? '';
@@ -12,7 +29,7 @@ function hostedDb(): PDO
         file_put_contents($caFile, $ca);
         register_shutdown_function(static fn() => unlink($caFile));
     } else {
-        $caFile = openssl_get_cert_locations()['default_cert_file'];
+        $caFile = ini_get('openssl.cafile') ?: openssl_get_cert_locations()['default_cert_file'];
         foreach (['/etc/pki/tls/certs/ca-bundle.crt','/etc/ssl/certs/ca-certificates.crt'] as $file) {
             if (is_file($file)) $caFile = $file;
         }
@@ -62,3 +79,4 @@ final class AccountSessions implements SessionHandlerInterface, SessionUpdateTim
         return hostedDb()->exec('DELETE FROM fittrack_sessions WHERE expires<=UNIX_TIMESTAMP()');
     }
 }
+

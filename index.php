@@ -22,7 +22,7 @@ if (!defined("HOSTED") && PHP_SAPI === "cli-server") {
 }
 session_name("fittrack_session");
 if (defined('HOSTED')) {
-    if (getenv('FITTRACK_MYSQL')) {
+    if (getenv('FITTRACK_MYSQL') || (getenv('RAILWAY_PROJECT_ID') && getenv('MYSQLHOST'))) {
         session_set_save_handler(new AccountSessions(), true);
         ini_set('session.gc_probability','1');
         ini_set('session.gc_divisor','50');

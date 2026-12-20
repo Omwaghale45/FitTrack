@@ -20,19 +20,13 @@
       ]
     }
   ],
-  "functions": {
-    "api/index.php": {
-      "includeFiles": "*.php",
-      "runtime": "vercel-php@0.9.0"
-    }
-  },
   "rewrites": [
     {
-      "destination": "/api/index.php",
+      "destination": "https://fittrack-web-production-075425ca.up.railway.app/",
       "source": "/"
     },
     {
-      "destination": "/api/index.php",
+      "destination": "https://fittrack-web-production-075425ca.up.railway.app/",
       "source": "/index.html"
     }
   ]

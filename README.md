@@ -4,14 +4,16 @@
 
 Track workouts, steps, water, BMI and weekly meals. The planner uses Indian dishes with editable portions, daily costs in INR and estimated macronutrients.
 
-## Vercel PHP deployment
+## Live deployment
 
-The PHP deployment uses the Vercel community PHP runtime. The existing guest release stores data in the browser. Guest records and local accounts are not copied to the hosted database.
+Vercel serves the frontend at https://fittrack-iwt.vercel.app. Its rewrites send homepage, login, registration and nutrition requests to the FitTrack PHP service on Railway. PHP connects to MySQL on the same Railway private network. Local accounts and earlier guest records have not been transferred.
 
-1. Provision a separate MySQL database with a certificate-verified TLS endpoint.
-2. Set the private environment variable `FITTRACK_MYSQL` to a JSON object containing `host`, `port`, `database`, `user`, `password` and optionally `ca` (PEM text). Keep it outside Git. Set it in a trusted local shell and in Vercel's Production environment.
-3. Run `php setup-cloud.php` with PHP 8.4, OpenSSL and PDO MySQL. It installs the schema and starter foods, then checks the session table. It does not transfer personal data.
-4. Deploy with `vercel --prod` after setup succeeds. The build copies only static assets to the output directory. Requests to the homepage go to `api/index.php`. Without a database configuration the PHP deployment disables registration and login.
+1. Create a Railway project with a MySQL service and an empty web service. No public MySQL port is needed.
+2. In the web service, reference the MySQL service variables `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD` and `MYSQLDATABASE`. Set `PORT=8080`. Use the private hostname ending in `.railway.internal`.
+3. Deploy the repository with `railway up --service fittrack-web`. The Docker image runs PHP 8.4 and Apache. Startup installs the tables and seed foods if missing and checks MySQL session storage.
+4. Generate an HTTPS domain for the web service on port 8080. Set both rewrite destinations in `vercel.json` to its HTTPS root, then deploy with `vercel --prod`. Keep database credentials only on Railway.
+
+Railway free usage is limited. Check the Railway usage dashboard before demonstrations. After idle periods the first request may take longer.
 
 ## PHP and MySQL version for Windows
 
@@ -27,3 +29,4 @@ The PHP development server is for local use only. Hosted sessions are stored in 
 Food values and prices vary. The planner uses [Health Canada adult energy equations](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html). The 5% goal adjustment is a planner setting. Users can supply their own target.
 
 Manrope and Lucide licenses are included in `public`.
+
