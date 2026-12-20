@@ -1,0 +1,249 @@
+.leaf {
+  mask: none;
+  background: currentColor;
+  border-radius: 95% 0 95% 0;
+  position: relative;
+  flex: none;
+}
+.leaf:after {
+  content: "";
+  position: absolute;
+  width: 70%;
+  height: 1px;
+  background: var(--panel);
+  transform: rotate(-45deg);
+  left: 0;
+  bottom: 27%;
+}
+#dietToday {
+  width: 100%;
+  margin-top: 18px;
+  padding: 16px 22px;
+  color: var(--green);
+  overflow-wrap: anywhere;
+}
+#dietToday span:first-child {
+  flex: none;
+}
+#dietToday span + span {
+  margin-left: auto;
+  color: var(--muted);
+}
+#dietToday i {
+  flex: none;
+}
+#planner {
+  padding: 32px 0;
+  overflow-wrap: anywhere;
+}
+#planner h1 {
+  margin: 5px 0 0;
+}
+.dietHead {
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.dietHead small,
+.intro i,
+.meal button:last-child {
+  color: var(--green);
+}
+.weekBox {
+  padding: 10px 20px 18px;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+.tabs button {
+  flex-direction: column;
+  padding: 10px 0;
+  gap: 3px;
+}
+.tabs b {
+  font-size: 19px;
+}
+.intro {
+  margin-top: 20px;
+  text-align: center;
+  padding: 45px;
+  background: linear-gradient(140deg, var(--panel), var(--light));
+}
+.intro i {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 15px;
+}
+#planner p {
+  color: var(--muted);
+  margin: 14px 0 24px;
+}
+.examples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.examples div {
+  background: var(--panel);
+  padding: 18px;
+  border-radius: 14px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.pair label,
+aside,
+.panels > *,
+form,
+form label {
+  min-width: 0;
+}
+dialog select {
+  width: 100%;
+}
+#problem {
+  color: #c45132;
+}
+.meal {
+  border-top: 1px solid var(--edge);
+  margin-top: 18px;
+  padding-top: 18px;
+}
+.meal h3 {
+  margin: 6px 0;
+  font-size: 18px;
+}
+.meal .item {
+  margin-top: 12px;
+}
+.meal select {
+  margin-right: auto;
+}
+.meal select:has(option:nth-child(2):checked) {
+  background: var(--light);
+  color: var(--green);
+}
+.stat {
+  margin: 16px 0 5px;
+}
+progress {
+  accent-color: #079565;
+  width: 100%;
+  height: 9px;
+}
+aside .panel + section,
+#shop {
+  margin-top: 18px;
+}
+@media (max-width: 960px) {
+  header > .row {
+    flex-wrap: wrap;
+    padding: 6px 0 12px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+}
+@media (max-width: 600px) {
+  nav button {
+    font-size: 10px;
+    padding: 6px 2px;
+    white-space: nowrap;
+  }
+  .intro {
+    padding: 22px 14px;
+  }
+  .examples {
+    grid-template-columns: 1fr;
+  }
+  .tabs {
+    gap: 2px;
+    font-size: 12px;
+  }
+  .weekBox {
+    padding: 10px;
+  }
+  #dietToday {
+    font-size: 12px;
+    padding: 14px 9px;
+  }
+  .dietHead .item {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .meal .item {
+    gap: 2px;
+  }
+}
+.weekGrid {
+  margin-top: 20px;
+  min-width: 0;
+}
+.scroll {
+  overflow: auto;
+  margin-top: 16px;
+}
+.weekGrid table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.weekGrid th,
+.weekGrid td {
+  border-bottom: 1px solid var(--edge);
+  text-align: left;
+  padding: 9px 6px;
+  min-width: 145px;
+}
+.weekGrid th:first-child {
+  min-width: 60px;
+  position: sticky;
+  left: 0;
+  background: var(--panel);
+}
+.weekGrid thead,
+.currentDay td {
+  background: var(--light);
+}
+.weekGrid small,
+#foodList small {
+  display: block;
+  margin-top: 5px;
+  font-weight: 550;
+}
+.weekGrid td button,
+#foodList button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 7px;
+}
+#foodList {
+  max-height: 45vh;
+  overflow: auto;
+}
+#foodList button {
+  border-bottom: 1px solid var(--edge);
+}
+.dietHead .item {
+  flex-wrap: wrap;
+}
+.weekGrid .row {
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .weekGrid {
+    padding: 10px;
+  }
+  .weekGrid th,
+  .weekGrid td {
+    min-width: 130px;
+  }
+}

@@ -1,0 +1,9 @@
+.git/
+dist/
+node_modules/
+.env*
+*.key
+*.log
+*.sqlite*
+setup.sql
+sessions/
