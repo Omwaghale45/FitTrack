@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FitTrack | Online Fitness Tracker</title>
+    <title>FitTrack-IWT | Online Fitness Tracker</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="diet.css" />
     <script id="nutrition" type="application/json"><?= json_encode(nutritionData($_SESSION['id']), JSON_HEX_TAG) ?></script>
@@ -20,7 +20,7 @@
       <div class="wrap row">
         <strong class="logo">
           <i data-icon="activity"></i>
-          FitTrack
+          FitTrack-IWT
         </strong>
         <nav>
           <button class="selected" id="home">
@@ -121,3 +121,4 @@
     </form>
   </body>
 </html>
+

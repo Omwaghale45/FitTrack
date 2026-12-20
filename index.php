@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 // Local development router. Only serve FitTrack assets directly.
-if (PHP_SAPI === "cli-server") {
+if (!defined("HOSTED") && PHP_SAPI === "cli-server") {
     if (($_SERVER["HTTP_HOST"] ?? "") !== "127.0.0.1:8087") {
         http_response_code(403);
         exit();
@@ -21,7 +21,20 @@ if (PHP_SAPI === "cli-server") {
     }
 }
 session_name("fittrack_session");
-session_set_cookie_params(["httponly" => true, "samesite" => "Lax", "path" => "/"]);
+if (defined('HOSTED')) {
+    if (getenv('FITTRACK_MYSQL')) {
+        session_set_save_handler(new AccountSessions(), true);
+        ini_set('session.gc_probability','1');
+        ini_set('session.gc_divisor','50');
+    } else {
+        session_save_path(sys_get_temp_dir());
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            http_response_code(503);
+            exit('MySQL setup pending. Registration and sign-in are disabled.');
+        }
+    }
+}
+session_set_cookie_params(["secure"=>defined('HOSTED'),"httponly" => true, "samesite" => "Lax", "path" => "/"]);
 session_start();
 header("Cache-Control: no-store");
 header("X-Frame-Options: DENY");
@@ -29,6 +42,7 @@ header("X-Content-Type-Options: nosniff");
 $_SESSION["csrf"] ??= bin2hex(random_bytes(32));
 function db(): PDO
 {
+    if (defined('HOSTED')) return hostedDb();
     $key = trim(file_get_contents(getenv("LOCALAPPDATA") . "/FitTrack/db.key"));
     return new PDO(
         "mysql:host=127.0.0.1;port=3306;dbname=fittrack_auth;charset=utf8mb4",
@@ -122,7 +136,7 @@ if (isset($_SESSION["id"])) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FitTrack | <?= $register ? "Register" : "Sign in" ?></title>
+    <title>FitTrack-IWT | <?= $register ? "Register" : "Sign in" ?></title>
     <link rel="stylesheet" href="style.css" />
     <style>
       body {
@@ -202,7 +216,7 @@ if (isset($_SESSION["id"])) {
       <aside>
         <strong class="logo">
           <i data-icon="activity"></i>
-          FitTrack
+          FitTrack-IWT
         </strong>
         <h1>
           Make every
@@ -273,3 +287,5 @@ if (isset($_SESSION["id"])) {
     </main>
   </body>
 </html>
+
+
